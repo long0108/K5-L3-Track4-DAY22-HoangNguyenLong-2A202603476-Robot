@@ -31,5 +31,9 @@ def disparity_to_depth(disparity, focal_px, baseline=BASELINE):
 
     Pixels with d <= 0 or non-finite d have no depth: return NaN there. Output is float.
     """
-    # TODO 9: write your code here (see README).
-    raise NotImplementedError("TODO 9")
+    d = np.asarray(disparity, dtype=float)
+    out = np.full(d.shape, np.nan, dtype=float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        valid = np.isfinite(d) & (d > 0)
+        out[valid] = (float(focal_px) * float(baseline)) / d[valid]
+    return out

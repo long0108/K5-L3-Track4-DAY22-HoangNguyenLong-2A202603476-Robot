@@ -1,0 +1,147 @@
+{
+  "source": "synthetic",
+  "ground": "ransac",
+  "settings": {
+    "threshold": 0.2,
+    "eps": 0.8,
+    "min_points": 5,
+    "iou_threshold": 0.3,
+    "max_range_m": 40.0,
+    "min_truth_points": 5,
+    "seeds": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "summary": {
+    "frames": 5,
+    "tp": 37,
+    "fp": 67,
+    "fn": 9,
+    "precision": 0.355769,
+    "recall": 0.804348,
+    "boxes_per_frame": 20.8,
+    "truth_per_frame": 9.2,
+    "f1": 0.493333,
+    "mean_iou": 0.491141,
+    "ground_fraction": 0.799482,
+    "ground_recall": 0.997121,
+    "object_points_lost": 0.096794,
+    "low_obstacle_points_lost": 0.632051
+  },
+  "frames": [
+    {
+      "frame": "seed5",
+      "points": 48157,
+      "ground_fraction": 0.80902,
+      "boxes": 18,
+      "truth": 8,
+      "tp": 7,
+      "fp": 11,
+      "fn": 1,
+      "precision": 0.388889,
+      "recall": 0.875,
+      "mean_iou": 0.495134,
+      "plane": [
+        -0.005896,
+        -0.005025,
+        0.99997,
+        1.710446
+      ],
+      "ground_recall": 0.997716,
+      "object_points_lost": 0.094253,
+      "low_obstacle_points_lost": 0.603175
+    },
+    {
+      "frame": "seed6",
+      "points": 48407,
+      "ground_fraction": 0.760469,
+      "boxes": 18,
+      "truth": 8,
+      "tp": 8,
+      "fp": 10,
+      "fn": 0,
+      "precision": 0.444444,
+      "recall": 1.0,
+      "mean_iou": 0.534258,
+      "plane": [
+        -0.001377,
+        0.004071,
+        0.999991,
+        1.711311
+      ],
+      "ground_recall": 0.99826,
+      "object_points_lost": 0.097574,
+      "low_obstacle_points_lost": 0.763158
+    },
+    {
+      "frame": "seed7",
+      "points": 48068,
+      "ground_fraction": 0.804881,
+      "boxes": 20,
+      "truth": 9,
+      "tp": 6,
+      "fp": 14,
+      "fn": 3,
+      "precision": 0.3,
+      "recall": 0.666667,
+      "mean_iou": 0.488228,
+      "plane": [
+        -0.002131,
+        -0.00656,
+        0.999976,
+        1.706792
+      ],
+      "ground_recall": 0.995491,
+      "object_points_lost": 0.092092,
+      "low_obstacle_points_lost": 0.684211
+    },
+    {
+      "frame": "seed8",
+      "points": 47758,
+      "ground_fraction": 0.856527,
+      "boxes": 20,
+      "truth": 10,
+      "tp": 9,
+      "fp": 11,
+      "fn": 1,
+      "precision": 0.45,
+      "recall": 0.9,
+      "mean_iou": 0.440411,
+      "plane": [
+        0.003891,
+        -0.008922,
+        0.999953,
+        1.711628
+      ],
+      "ground_recall": 0.999253,
+      "object_points_lost": 0.099762,
+      "low_obstacle_points_lost": 0.568047
+    },
+    {
+      "frame": "seed9",
+      "points": 48046,
+      "ground_fraction": 0.766515,
+      "boxes": 28,
+      "truth": 11,
+      "tp": 7,
+      "fp": 21,
+      "fn": 4,
+      "precision": 0.25,
+      "recall": 0.636364,
+      "mean_iou": 0.497673,
+      "plane": [
+        -0.007497,
+        0.00536,
+        0.999958,
+        1.707975
+      ],
+      "ground_recall": 0.994886,
+      "object_points_lost": 0.100285,
+      "low_obstacle_points_lost": 0.541667
+    }
+  ]
+}

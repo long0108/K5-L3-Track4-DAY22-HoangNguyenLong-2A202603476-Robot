@@ -1,0 +1,93 @@
+{
+  "dataset": "TUM RGB-D freiburg1_xyz (CC BY 4.0), half resolution",
+  "frames": 8,
+  "image": [
+    240,
+    320
+  ],
+  "focal_px": 258.65,
+  "rows": 72,
+  "table": [
+    {
+      "fraction": 0.01,
+      "method": "nearest",
+      "abs_rel": 0.028113,
+      "rmse": 0.145475,
+      "delta1": 0.978988,
+      "xyz_median_m": 0.011778,
+      "xyz_p95_m": 0.141599
+    },
+    {
+      "fraction": 0.01,
+      "method": "linear",
+      "abs_rel": 0.030235,
+      "rmse": 0.126784,
+      "delta1": 0.972583,
+      "xyz_median_m": 0.006612,
+      "xyz_p95_m": 0.262077
+    },
+    {
+      "fraction": 0.01,
+      "method": "hf_sparse_aligned",
+      "abs_rel": 0.039894,
+      "rmse": 0.132821,
+      "delta1": 0.983848,
+      "xyz_median_m": 0.028643,
+      "xyz_p95_m": 0.280613
+    },
+    {
+      "fraction": 0.05,
+      "method": "nearest",
+      "abs_rel": 0.012561,
+      "rmse": 0.091675,
+      "delta1": 0.991827,
+      "xyz_median_m": 0.005123,
+      "xyz_p95_m": 0.053712
+    },
+    {
+      "fraction": 0.05,
+      "method": "linear",
+      "abs_rel": 0.014562,
+      "rmse": 0.081129,
+      "delta1": 0.989653,
+      "xyz_median_m": 0.002921,
+      "xyz_p95_m": 0.117863
+    },
+    {
+      "fraction": 0.05,
+      "method": "hf_sparse_aligned",
+      "abs_rel": 0.039881,
+      "rmse": 0.133615,
+      "delta1": 0.982645,
+      "xyz_median_m": 0.028166,
+      "xyz_p95_m": 0.282581
+    },
+    {
+      "fraction": 0.1,
+      "method": "nearest",
+      "abs_rel": 0.008836,
+      "rmse": 0.071794,
+      "delta1": 0.994871,
+      "xyz_median_m": 0.003554,
+      "xyz_p95_m": 0.032924
+    },
+    {
+      "fraction": 0.1,
+      "method": "linear",
+      "abs_rel": 0.010221,
+      "rmse": 0.063868,
+      "delta1": 0.993653,
+      "xyz_median_m": 0.002293,
+      "xyz_p95_m": 0.071796
+    },
+    {
+      "fraction": 0.1,
+      "method": "hf_sparse_aligned",
+      "abs_rel": 0.039894,
+      "rmse": 0.134578,
+      "delta1": 0.982027,
+      "xyz_median_m": 0.027846,
+      "xyz_p95_m": 0.286846
+    }
+  ]
+}

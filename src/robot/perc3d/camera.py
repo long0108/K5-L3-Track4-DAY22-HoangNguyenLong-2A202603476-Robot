@@ -126,8 +126,17 @@ def backproject(depth, K):
     Pixel (v, u) with depth z maps to x = (u - cx) z / fx, y = (v - cy) z / fy, z.
     Points are returned in row-major pixel order.
     """
-    # TODO 1: write your code here (see README).
-    raise NotImplementedError("TODO 1")
+    depth = np.asarray(depth, dtype=float)
+    K = np.asarray(K, dtype=float)
+    with np.errstate(invalid="ignore"):
+        valid = np.isfinite(depth) & (depth > 0)
+    v, u = np.nonzero(valid)
+    z = depth[v, u]
+    fx, fy = K[0, 0], K[1, 1]
+    cx, cy = K[0, 2], K[1, 2]
+    x = (u - cx) * z / fx
+    y = (v - cy) * z / fy
+    return np.column_stack((x, y, z))
 
 
 def project_points(points_cam, K, shape):
@@ -136,8 +145,28 @@ def project_points(points_cam, K, shape):
     Only points with z > 0 are used; u = round(fx x / z + cx), v = round(fy y / z + cy) must fall
     inside the image.
     """
-    # TODO 2: write your code here (see README).
-    raise NotImplementedError("TODO 2")
+    H, W = shape
+    K = np.asarray(K, dtype=float)
+    pts = np.asarray(points_cam, dtype=float).reshape(-1, 3)
+    out = np.zeros((H, W), dtype=float)
+    if len(pts) == 0:
+        return out
+    with np.errstate(invalid="ignore"):
+        valid = np.isfinite(pts).all(axis=1) & (pts[:, 2] > 0)
+    pts = pts[valid]
+    if len(pts) == 0:
+        return out
+    fx, fy = K[0, 0], K[1, 1]
+    cx, cy = K[0, 2], K[1, 2]
+    x, y, z = pts[:, 0], pts[:, 1], pts[:, 2]
+    u = np.rint(fx * x / z + cx).astype(int)
+    v = np.rint(fy * y / z + cy).astype(int)
+    inside = (u >= 0) & (u < W) & (v >= 0) & (v < H)
+    if not np.any(inside):
+        return out
+    zbuf = np.full((H, W), np.inf, dtype=float)
+    np.minimum.at(zbuf, (v[inside], u[inside]), z[inside])
+    return np.where(np.isfinite(zbuf), zbuf, 0.0)
 
 
 def sparse_lidar_like(depth, K, row_step=6, col_step=2):
